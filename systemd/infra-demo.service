@@ -1,0 +1,14 @@
+[Unit]
+Description=Infra Demo Python HTTP Service
+After=network.target
+
+[Service]
+Type=simple
+User=infra_ops
+EnvironmentFile=/opt/infra-demo/config/infra-demo.env
+WorkingDirectory=/opt/infra-demo
+ExecStart=/usr/bin/python3 -m http.server 8080
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

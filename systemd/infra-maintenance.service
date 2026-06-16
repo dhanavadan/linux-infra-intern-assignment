@@ -1,0 +1,7 @@
+[Unit]
+Description=Infra Maintenance Task (Log Cleanup)
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/find /var/log/infra-demo -type f -name "*.log" -mtime +7 -exec rm -f {} \;
